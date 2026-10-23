@@ -10,11 +10,11 @@ motorController controller;
 void doPiCommunication()
 {
   String receivedData;
-  if(Serial1.available())
+  if(Serial5.available())
   {
-    receivedData = Serial1.readStringUntil('\n');
-    Serial.print("Empfangen: ");
-    Serial.println(receivedData);
+    receivedData = Serial5.readStringUntil('\n');
+    Serial.println("Werte Empfangen");
+    //Serial.println(receivedData);
   }
   sscanf(receivedData.c_str(), "%d %d %d", &ballrichtung, &gelbtor, &blautor);
 }
@@ -22,11 +22,15 @@ void doPiCommunication()
 void setup() {
   // put your setup code here, to run once:
   Serial.begin(9600);
-  //Serial1.begin(9600);
-  //Serial2.begin(9600);
+  Serial5.begin(9600);
+  Serial2.begin(9600);
+  delay(5000);
 }
 
 void loop() {
+
+  delay(100);
+
   // put your main code here, to run repeatedly:
   doPiCommunication();
 
@@ -34,5 +38,16 @@ void loop() {
   Serial.println("[INFO]: Gelbtor: " + String(gelbtor));
   Serial.println("[INFO]: Blautor: " + String(blautor));
   
-  controller.drive(ballrichtung, 10);
-} 
+  //Serial.println("test");
+  controller.takeBall(ballrichtung, gelbtor);
+
+  /*
+  if(Serial.available()) {
+    char receivedChar = Serial.read();
+    switch(receivedChar) {
+      default:
+        Serial.print(receivedChar);
+    }
+  }
+  */
+}

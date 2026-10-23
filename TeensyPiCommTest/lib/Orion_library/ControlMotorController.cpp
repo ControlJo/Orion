@@ -65,10 +65,15 @@ motorController::motorController()   // constructor
     void motorController::drive(float angle, int speed) {
         currentAngle = angle;
         currentSpeed = speed;
-        currentAngle = angle;
-        motorLeft.setVelocity(calculateMotorSpeed(motorLeft, angle, speed));
-        motorBack.setVelocity(calculateMotorSpeed(motorBack, angle, speed));
-        motorRight.setVelocity(calculateMotorSpeed(motorRight, angle, speed));
+        currentAngle = angle;   // TODO: uncomment
+        //motorLeft.setVelocity(calculateMotorSpeed(motorLeft, angle, speed));
+        //motorBack.setVelocity(calculateMotorSpeed(motorBack, angle, speed));
+        //motorRight.setVelocity(calculateMotorSpeed(motorRight, angle, speed));
+        Serial.println("[INFO]: MotorLeft Speed: " + String(calculateMotorSpeed(motorLeft, angle, speed)));
+        Serial.println("[INFO]: MotorBack Speed: " + String(calculateMotorSpeed(motorBack, angle, speed)));
+        Serial.println("[INFO]: MotorRight Speed: " + String(calculateMotorSpeed(motorRight, angle, speed)));
+
+
     }
 
     void motorController::addToCurrentVelocityVector(float angle, float speed) {

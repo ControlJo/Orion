@@ -38,7 +38,7 @@ controlMotor::controlMotor(int nodeID)
     case 2: angleToZeroDegrees = 90;  break;
     case 3: angleToZeroDegrees = 30;  break;
     default:
-      Serial.println("Error in constructor of controlMotor: Incorrect Node ID");
+      Serial.println("[ERROR]: Error in constructor of controlMotor: Incorrect Node ID");
       angleToZeroDegrees = 0;
       break;
   }
