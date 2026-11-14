@@ -62,12 +62,12 @@ class controlMotor{
   void reset()        { tinymovr.reset();                 }
   void positionMode() { tinymovr.controller.position_mode();  }
   void velocityMode() { tinymovr.controller.velocity_mode();  }
-
+  // from 0 to 100 % | tinymovr max is 100 000 so multiply with 1 000 ( 100 * 1 000 = 100 000)
   void applySpeed() {
-    tinymovr.controller.velocity.set_setpoint(velocitySetpoint * 10000);
+    tinymovr.controller.velocity.set_setpoint(velocitySetpoint * 1000); //todo limit
   }
 
-  // from 0 to 100 % | tinymovr max is 1 000 000 so multiply with 10 000 ( 100 * 10 000 = 1 000 000)
+  
   void setVelocity(float speed) {
     velocitySetpoint = speed;
     applySpeed();
@@ -89,13 +89,23 @@ class controlMotor{
     tinymovr.controller.position.set_setpoint(positionSetpoint);
   }
   
-  void drive(float angle, float speed) {
+  float calculateSpeedComponent(float angle) {
     // get the angle from the weel to driveAngle and put into radians
     double radians = (angle + this->angleToZeroDegrees) * 3.14159 / 180;
 
     // calculates the speed the motor has to turn
-    float motorSpeed = (float) cos(radians) * speed;
+    float speedComponent = (float) cos(radians);
+    return speedComponent;
+  }
+
+  void driveFixedAngle(float angle, float speed) {
+    float motorSpeed = calculateSpeedComponent(angle) * speed;
     setVelocity(motorSpeed);
+  }
+
+  void driveDynamicAngle(float angle, float speed) {
+    float motorSpeed = calculateSpeedComponent(angle) * speed;
+    addVelocity(motorSpeed);
   }
 
   // ------------------- getter methods -----------------------------

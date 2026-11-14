@@ -25,10 +25,16 @@ void setup()
 
 // ---------------------- Motor control commands -----------------------------
 
-void drive(float angle, float speed) {
-  motorVorneLinks.drive(angle, speed);
-  motorVorneRechts.drive(angle, speed);
-  motorHinten.drive(angle, speed);
+void driveFixedAngle(float angle, float speed) {
+  motorVorneLinks.driveFixedAngle(angle, speed);
+  motorVorneRechts.driveFixedAngle(angle, speed);
+  motorHinten.driveFixedAngle(angle, speed);
+}
+
+void driveDynamicAngle(float angle, float speed) {
+  motorVorneLinks.driveDynamicAngle(angle, speed);
+  motorVorneRechts.driveDynamicAngle(angle, speed);
+  motorHinten.driveDynamicAngle(angle, speed);
 }
 
 void turn(float speed) {
@@ -111,19 +117,19 @@ void loop()
     // ----------------- driving control ---------------------
     else if( receivedChar == 'w') {
       //Serial.print("Received forwards drive command");
-      drive(0, 100);
+      driveDynamicAngle(0, 100);
     }
     else if( receivedChar == 's') {
       //Serial.print("Received backwards drive command");
-      drive(180, 100);
+      driveDynamicAngle(180, 100);
     }
     else if( receivedChar == 'a') {
       //Serial.print("Received left drive command");
-      drive(270, 100);
+      driveDynamicAngle(270, 100);
     }
     else if( receivedChar == 'd') {
       //Serial.print("Received right drive command");
-      drive(90, 100);
+      driveDynamicAngle(90, 100);
     }
     else if( receivedChar == 'q') {
       //Serial.print("Received left turn command");

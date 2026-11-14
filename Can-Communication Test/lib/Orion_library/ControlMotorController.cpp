@@ -10,13 +10,13 @@ class MotorController{
     controlMotor motorRight;
 
     MotorController()   // constructor
-       :motorLeft(3, 60),
+       :motorLeft(3, 150),
         motorRight(1, 30),
         motorBack(2, 270)
     {}
 
     // calls the calibrate method for all motors
-    void CalibrateAll() {
+    void calibrate() {
         motorLeft.calibrate();
         motorBack.calibrate();
         motorRight.calibrate();
