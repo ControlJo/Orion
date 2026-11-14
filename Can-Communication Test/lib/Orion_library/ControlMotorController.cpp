@@ -10,9 +10,9 @@ class MotorController{
     controlMotor motorRight;
 
     MotorController()   // constructor
-       :motorLeft(1),
-        motorBack(2),
-        motorRight(3)
+       :motorLeft(3, 60),
+        motorRight(1, 30),
+        motorBack(2, 270)
     {}
 
     // calls the calibrate method for all motors
@@ -25,7 +25,7 @@ class MotorController{
     float calculateMotorSpeed(controlMotor motor, float driveAngle, int targetVelocity)
     {
         // get the angle from the weel to driveAngle and put into radians
-        double radians = (driveAngle - motor.getAngle()) * 3.14159 / 180;
+        double radians = (driveAngle + motor.getAngle()) * 3.14159 / 180;
 
         // calculates the speed the motor has to turn
         float motorSpeed = (float) cos(radians) * targetVelocity;

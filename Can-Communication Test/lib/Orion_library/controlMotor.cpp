@@ -36,36 +36,21 @@ class controlMotor{
 
   //-------------------------- Variables ----------------
   // every object of the controlMotor class saves the velocity and position setpoint
-  float velocitySetpoint = 0;
+  float velocitySetpoint = 0; // ranges from 0 to 100%
   float positionSetpoint = 0;
 
   // needet for the calculateMotorSpeed() method
   int angleToZeroDegrees;
 
-    
+
   private:
   Tinymovr tinymovr;
 
   public:
-  controlMotor(int nodeID)
+  controlMotor(int nodeID, int angleToZeroDegrees)
   :tinymovr(nodeID, &send_cb, &recv_cb, &delay_us_cb, 100)
   {
-
-    switch (nodeID){
-      case 1:
-        angleToZeroDegrees = -30;
-        break;
-      case 2:
-        angleToZeroDegrees = 90;
-        break;
-      case 3:
-        angleToZeroDegrees = 30;
-        break;
-      default:
-        Serial.println("Error in constructor of controlMotor: Incorrect Node ID");
-        angleToZeroDegrees = 0;
-        break;
-    }
+    this->angleToZeroDegrees = angleToZeroDegrees;
   }
 
 
@@ -75,18 +60,23 @@ class controlMotor{
   void setIdle()      { tinymovr.controller.set_state(0); }
   void closedLoop()   { tinymovr.controller.set_state(2); }
   void reset()        { tinymovr.reset();                 }
-  void positionMode() { tinymovr.controller.set_mode(2);  }
-  void velocityMode() { tinymovr.controller.set_mode(2);  }
+  void positionMode() { tinymovr.controller.position_mode();  }
+  void velocityMode() { tinymovr.controller.velocity_mode();  }
+
+  void applySpeed() {
+    tinymovr.controller.velocity.set_setpoint(velocitySetpoint * 10000);
+  }
 
   // from 0 to 100 % | tinymovr max is 1 000 000 so multiply with 10 000 ( 100 * 10 000 = 1 000 000)
   void setVelocity(float speed) {
-    tinymovr.controller.velocity.set_setpoint(speed * 10000);
+    velocitySetpoint = speed;
+    applySpeed();
   }
 
   // method to in-/decrease the velocity based on the previous set value
   void addVelocity(float relativeSpeed) {
     velocitySetpoint += relativeSpeed;
-    tinymovr.controller.velocity.set_setpoint(velocitySetpoint);
+    applySpeed();
   }
   
   void setPosition(float position) {
@@ -110,6 +100,9 @@ class controlMotor{
   float getIqEstimate()       { return tinymovr.controller.current.get_Iq_estimate();       }
   float getIqSetpoint()       { return tinymovr.controller.current.get_Iq_setpoint();       }
   int   getAngle()            { return angleToZeroDegrees;                                  }
+
+  float getPositionSetpoint() { return positionSetpoint; }
+  float getVelocitySetpoint() { return velocitySetpoint; }
 
   void info() {
     Serial.print("Device ID: ");            Serial.print(getID());
