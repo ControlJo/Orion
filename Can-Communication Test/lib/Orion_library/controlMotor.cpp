@@ -89,6 +89,15 @@ class controlMotor{
     tinymovr.controller.position.set_setpoint(positionSetpoint);
   }
   
+  void drive(float angle, float speed) {
+    // get the angle from the weel to driveAngle and put into radians
+    double radians = (angle + this->angleToZeroDegrees) * 3.14159 / 180;
+
+    // calculates the speed the motor has to turn
+    float motorSpeed = (float) cos(radians) * speed;
+    setVelocity(motorSpeed);
+  }
+
   // ------------------- getter methods -----------------------------
 
   float getID()               { return tinymovr.comms.can.get_id();                         }

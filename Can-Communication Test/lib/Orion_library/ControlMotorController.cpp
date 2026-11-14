@@ -65,7 +65,7 @@ class MotorController{
         else if (80  < ballDirection && ballDirection < 100){driveAngle = 135;}
         else if (100 < ballDirection && ballDirection < 150){driveAngle = 180;}
         else if (150 < ballDirection && ballDirection < 210)   // ball behind robot
-        { 
+        {
           if(0   <= opponentGoalDirection && opponentGoalDirection <= 180){driveAngle = 135;}
           if(180 <  opponentGoalDirection && opponentGoalDirection <= 360){driveAngle = 225;}
         }

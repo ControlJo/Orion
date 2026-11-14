@@ -4,7 +4,7 @@
 #include "tinymovr.hpp"
 
 // ---------------------- Motor objects --------------------------
-controlMotor motorVorneLinks(3, 60);
+controlMotor motorVorneLinks(3, 150);
 controlMotor motorVorneRechts(1, 30);
 controlMotor motorHinten(2, 270);
 
@@ -21,6 +21,26 @@ void setup()
   Can1.setFIFOFilter(ACCEPT_ALL);
 
   Serial.println("Teensy + FlexCAN_T4 ready.");
+}
+
+// ---------------------- Motor control commands -----------------------------
+
+void drive(float angle, float speed) {
+  motorVorneLinks.drive(angle, speed);
+  motorVorneRechts.drive(angle, speed);
+  motorHinten.drive(angle, speed);
+}
+
+void turn(float speed) {
+  motorVorneLinks.addVelocity(-speed);
+  motorVorneRechts.addVelocity(-speed);
+  motorHinten.addVelocity(-speed);
+}
+
+void velocitymode() {
+  motorVorneLinks.velocityMode();
+  motorVorneRechts.velocityMode();
+  motorHinten.velocityMode();
 }
 
 // ---------------------- Arduino loop -----------------------------
@@ -76,9 +96,7 @@ void loop()
     }
     else if (receivedChar == 'V') {
       Serial.println("Switching to Velocity Mode");
-      motorVorneLinks.velocityMode();
-      motorVorneLinks.setVelocity(0);
-      Serial.println("Velocity set to 0");
+      velocitymode();
     }
     else if( receivedChar == 'p') {
       motorVorneLinks.addVelocity(1);
@@ -93,37 +111,33 @@ void loop()
     // ----------------- driving control ---------------------
     else if( receivedChar == 'w') {
       //Serial.print("Received forwards drive command");
-      motorVorneLinks.addPosition(-200);
-      motorVorneRechts.addPosition(200);
+      drive(0, 100);
     }
     else if( receivedChar == 's') {
       //Serial.print("Received backwards drive command");
-      motorVorneLinks.addPosition(200);
-      motorVorneRechts.addPosition(-200);
+      drive(180, 100);
     }
     else if( receivedChar == 'a') {
       //Serial.print("Received left drive command");
-      motorVorneLinks.addPosition(200);
-      motorVorneRechts.addPosition(200);
-      motorHinten.addPosition(-200);
+      drive(270, 100);
     }
     else if( receivedChar == 'd') {
       //Serial.print("Received right drive command");
-      motorVorneLinks.addPosition(-200);
-      motorVorneRechts.addPosition(-200);
-      motorHinten.addPosition(200);
+      drive(90, 100);
     }
     else if( receivedChar == 'q') {
       //Serial.print("Received left turn command");
-      motorVorneLinks.addPosition(200);
-      motorVorneRechts.addPosition(200);
-      motorHinten.addPosition(200);
+      turn(-100);
     }
     else if( receivedChar == 'e') {
       //Serial.print("Received right turn command");
-      motorVorneLinks.addPosition(-200);
-      motorVorneRechts.addPosition(-200);
-      motorHinten.addPosition(-200);
+      turn(100);
+    }
+    else if( receivedChar == 'x') {
+      //Serial.print("Received stop command");
+      motorVorneLinks.setVelocity(0);
+      motorVorneRechts.setVelocity(0);
+      motorHinten.setVelocity(0);
     }
   }
   delay(50);
