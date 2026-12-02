@@ -1,7 +1,5 @@
 #include "controlMotor.cpp"
 #include "Arduino.h"
-#include "FlexCAN_T4.h"
-#include "tinymovr.hpp"
 
 // ---------------------- Motor objects --------------------------
 controlMotor motorVorneLinks(3, 150);
@@ -140,9 +138,9 @@ void loop()
       motorHinten.addPosition(8192);
     }
     else if (receivedChar == 'I') {
-      motorVorneLinks.info();
-      motorVorneRechts.info();
-      motorHinten.info();
+      motorVorneLinks.printInfo();
+      motorVorneRechts.printInfo();
+      motorHinten.printInfo();
     }
     else if (receivedChar == 'V') {
       Serial.println("Switching to Velocity Mode");

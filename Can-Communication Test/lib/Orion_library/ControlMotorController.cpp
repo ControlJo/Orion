@@ -48,11 +48,11 @@ class MotorController{
 
     // prints the info of all Motors into the console
     void infoAll() {
-        motorLeft.info();
+        motorLeft.printInfo();
         Serial.println("");
-        motorBack.info();
+        motorBack.printInfo();
         Serial.println("");
-        motorRight.info();
+        motorRight.printInfo();
     }
 
     void takeBall(float ballDirection, float opponentGoalDirection)
