@@ -119,7 +119,6 @@ class controlMotor{
   float getIqEstimate()       { return tinymovr.controller.current.get_Iq_estimate();       }
   float getIqSetpoint()       { return tinymovr.controller.current.get_Iq_setpoint();       }
   int   getAngle()            { return angleToZeroDegrees;                                  }
-
   float getPositionSetpoint() { return positionSetpoint; }
   float getVelocitySetpoint() { return velocitySetpoint; }
 

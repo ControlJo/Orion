@@ -7,7 +7,7 @@
 controlMotor motorVorneLinks(3, 150);
 controlMotor motorVorneRechts(1, 30);
 controlMotor motorHinten(2, 270);
-
+ 
 // ---------------------- Arduino setup -----------------------------
 void setup()
 {
@@ -21,20 +21,35 @@ void setup()
   Can1.setFIFOFilter(ACCEPT_ALL);
 
   Serial.println("Teensy + FlexCAN_T4 ready.");
+  Serial.println("Starting Serial for pi communication");
+  Serial1.begin(9600);
+  delay(1000);
+  Serial.println("Serial 1 started");
 }
 
 // ---------------------- Motor control commands -----------------------------
+
+void printMotorSpeeds() {
+  Serial.print("Motor Vorne Links: ");
+  Serial.println(motorVorneLinks.getVelocitySetpoint());
+  Serial.print("Motor Vorne Rechts: ");
+  Serial.println(motorVorneRechts.getVelocitySetpoint());
+  Serial.print("Motor Hinten: ");
+  Serial.println(motorHinten.getVelocitySetpoint());
+}
 
 void driveFixedAngle(float angle, float speed) {
   motorVorneLinks.driveFixedAngle(angle, speed);
   motorVorneRechts.driveFixedAngle(angle, speed);
   motorHinten.driveFixedAngle(angle, speed);
+  printMotorSpeeds();
 }
 
 void driveDynamicAngle(float angle, float speed) {
   motorVorneLinks.driveDynamicAngle(angle, speed);
   motorVorneRechts.driveDynamicAngle(angle, speed);
   motorHinten.driveDynamicAngle(angle, speed);
+  printMotorSpeeds();
 }
 
 void turn(float speed) {
@@ -49,9 +64,38 @@ void velocitymode() {
   motorHinten.velocityMode();
 }
 
+// ---------------------- Pi communication ------------------------
+
+int ballrichtung = 0;
+int gelbtor = 0;
+int blautor = 0;
+
+// ---------------------- Ball fahren -----------------------------
+boolean ballFahren = false;
+
+void doPiCommunication()
+{
+  String receivedData;
+  float tempBall = 0;
+  //Serial.print("available: ");
+  //Serial.println(Serial5.available());
+  if(Serial1.available() > 0)
+  {
+    receivedData = Serial1.readStringUntil('\n');
+    Serial.print("Empfangen: ");
+    Serial.println(receivedData);
+  }
+  sscanf(receivedData.c_str(), "%d %d %d", &tempBall, &gelbtor, &blautor);
+  ballrichtung = 360 - tempBall;
+}
+
 // ---------------------- Arduino loop -----------------------------
 void loop()
 {
+  // ------------------ Code für jede loop ---------------------
+  doPiCommunication();
+
+  // ------------------- Buchstabenbefehle ---------------------
   while (Serial.available() > 0) {
     char receivedChar = Serial.read();
 
@@ -145,6 +189,20 @@ void loop()
       motorVorneRechts.setVelocity(0);
       motorHinten.setVelocity(0);
     }
+    else if( receivedChar == 'c') {
+      if(ballFahren) {
+        ballFahren = false;
+        Serial.println("Ball nicht nachfahren");
+      }
+      else{
+        ballFahren = true;
+        Serial.println("Ball nachfahren");
+      }
+      driveFixedAngle(ballrichtung, 50);
+    }
+  }
+  if(ballFahren) {
+    driveFixedAngle(ballrichtung, 100);
   }
   delay(50);
 }
