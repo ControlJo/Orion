@@ -6,6 +6,7 @@
 #include "tinymovr.hpp"
 #include "Can.h"
 
+
 class controlMotor{
     private:
         float velocitySetpoint = 0;

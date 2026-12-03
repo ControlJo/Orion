@@ -5,7 +5,7 @@
 controlMotor motorVorneLinks(3, 150);
 controlMotor motorVorneRechts(1, 30);
 controlMotor motorHinten(2, 270);
- 
+
 // ---------------------- Arduino setup -----------------------------
 void setup()
 {
