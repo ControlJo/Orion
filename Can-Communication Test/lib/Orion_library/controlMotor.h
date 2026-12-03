@@ -27,10 +27,12 @@ class controlMotor{
         void reset();
         void positionMode();
         void velocityMode();
+
         void setVelocity(float speed);
         void addVelocity(float relativeSpeed);
         void setPosition(float position);
         void addPosition(float relativePosition);
+        
         void driveFixedAngle(float angle, float speed);
         void driveDynamicAngle(float angle, float speed);
 

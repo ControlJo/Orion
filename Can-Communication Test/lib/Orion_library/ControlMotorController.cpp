@@ -1,11 +1,12 @@
-#include "controlMotor.h"
-#include "ControlMotorController.h"
+#include "controlMotorController.h"
 
 motorController::motorController()   // constructor
    :motorLeft(3, 150),
     motorRight(1, 30),
     motorBack(2, 270)
 {}
+
+// -------------------------------------- Control Methods ---------------------------------------------
 
 // calls the calibrate method for all motors
 void motorController::calibrate() {
@@ -45,6 +46,8 @@ void motorController::infoAll() {
     Serial.println("");
     motorRight.printInfo();
 }
+
+// ----------------------------------------------- Logic Methods ---------------------------------------------
 
 void motorController::takeBall(float ballDirection, float opponentGoalDirection)
 {

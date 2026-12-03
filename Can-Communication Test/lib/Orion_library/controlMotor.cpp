@@ -42,9 +42,8 @@ void controlMotor::addPosition(float relativePosition) {
 float controlMotor::calculateSpeedComponent(float angle) {
   // get the angle from the weel to driveAngle and put into radians
   double radians = (angle + this->angleToZeroDegrees) * 3.14159 / 180;
-  // calculates the speed the motor has to turn
-  float speedComponent = (float) cos(radians);
-  return speedComponent;
+  // cosine calculates the speed the motor has to turn to drive into the given direction
+  return cos(radians);
 }
 
 void controlMotor::driveFixedAngle(float angle, float speed) {
@@ -58,7 +57,7 @@ void controlMotor::driveDynamicAngle(float angle, float speed) {
 }
 
 // ------------------- getter methods -----------------------------
-int controlMotor::getID()               { return tinymovr.comms.can.get_id();                         }
+int   controlMotor::getID()               { return tinymovr.comms.can.get_id();                         }
 float controlMotor::getTemp()             { return tinymovr.get_temp();                                 }
 float controlMotor::getState()            { return tinymovr.controller.get_state();                     }
 float controlMotor::getMode()             { return tinymovr.controller.get_mode();                      }
@@ -67,8 +66,8 @@ float controlMotor::getVelocityEstimate() { return tinymovr.sensors.user_frame.g
 float controlMotor::getIqEstimate()       { return tinymovr.controller.current.get_Iq_estimate();       }
 float controlMotor::getIqSetpoint()       { return tinymovr.controller.current.get_Iq_setpoint();       }
 int   controlMotor::getAngle()            { return angleToZeroDegrees;                                  }
-float controlMotor::getPositionSetpoint() { return positionSetpoint; }
-float controlMotor::getVelocitySetpoint() { return velocitySetpoint; }
+float controlMotor::getPositionSetpoint() { return positionSetpoint;                                    }
+float controlMotor::getVelocitySetpoint() { return velocitySetpoint;                                    }
 
 void controlMotor::printInfo() {
   Serial.print("Device ID: ");            Serial.print(getID());

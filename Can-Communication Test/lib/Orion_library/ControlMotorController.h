@@ -1,5 +1,5 @@
-#ifndef ControlMotorController_h
-#define ControlMotorController_h
+#ifndef controlMotorController_h
+#define controlMotorController_h
 
 
 #include "controlMotor.h"
