@@ -1,4 +1,4 @@
-#include "controlMotor.cpp"
+#include "controlMotor.h"
 #include "Arduino.h"
 
 // ---------------------- Motor objects --------------------------
